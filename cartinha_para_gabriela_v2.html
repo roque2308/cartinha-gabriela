@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101c3b">
+<title>Uma surpresa para você ❤️</title>
+<style>
+:root{--navy:#101c3b;--red:#c92f50;--paper:#fffaf5;--ink:#29283a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:#fff;background:radial-gradient(circle at 15% 15%,#284879 0,transparent 34%),radial-gradient(circle at 85% 80%,#5d203b 0,transparent 30%),linear-gradient(145deg,#0b142c,#172c53 55%,#27182f)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:34px 34px}
+input[type=radio],input[type=checkbox]{position:absolute;opacity:0;pointer-events:none}
+.screen{min-height:100vh;padding:28px 16px;display:flex;align-items:center;justify-content:center;position:relative}
+#letterPage{display:none}
+#page2:checked~#formPage{display:none}
+#page2:checked~#letterPage{display:flex;flex-direction:column;text-align:center;gap:18px}
+.panel{width:min(100%,520px);padding:34px 28px;border:1px solid #ffffff35;border-radius:26px;background:#ffffff10;backdrop-filter:blur(14px);box-shadow:0 22px 70px #0005}
+.kicker{text-align:center;text-transform:uppercase;letter-spacing:3px;color:#f3b6c5;font:12px Arial,sans-serif}
+h1{text-align:center;font-size:clamp(29px,7vw,42px);font-weight:normal;margin:12px 0;color:#fff}
+.subtitle{text-align:center;color:#e0e5f2;line-height:1.6;margin:0 auto 25px;max-width:390px}
+label.field{display:block;margin:16px 0 7px;color:#f8dce4;font:14px Arial,sans-serif}
+input[type=text],input[type=number],select,textarea{width:100%;border:1px solid #ffffff45;border-radius:12px;padding:13px 14px;background:#ffffffed;color:#20263a;font:15px Arial,sans-serif;outline:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:inline-block;text-align:center;text-decoration:none;border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(100deg,#d83e61,#a91f48);color:white;font:bold 14px Arial,sans-serif;letter-spacing:.5px;cursor:pointer;box-shadow:0 8px 24px #8d183d55;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.primary{display:block;width:100%;margin-top:25px}
+.tiny-heart{color:#ff9fb6;font-size:18px;letter-spacing:8px;text-align:center;margin-top:20px}
+.letter-heading{font-size:clamp(27px,6vw,39px);font-weight:normal;margin:0}
+.letter-sub{color:#e4e8f3;margin:0}
+.envelope-wrap{width:min(86vw,350px);height:235px;position:relative;margin:12px auto 0}
+.envelope{position:absolute;inset:35px 0 0;height:190px;background:#d94c68;border-radius:8px;box-shadow:0 18px 35px #0005;overflow:visible}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#ef7890,#bd294c);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);z-index:3;border-radius:8px}
+.flap{position:absolute;top:0;left:0;width:100%;height:112px;background:#f18ba0;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease;z-index:4}
+.seal{position:absolute;z-index:5;left:50%;top:92px;transform:translateX(-50%);width:43px;height:43px;border-radius:50%;background:#fff2f4;color:#bd294c;display:grid;place-items:center;font-size:22px;box-shadow:0 3px 8px #81213b66;transition:opacity .3s}
+.paper-preview{position:absolute;z-index:2;left:7%;width:86%;height:175px;bottom:15px;background:var(--paper);border-radius:4px;transition:transform 1s ease}
+#open:checked~.envelope-wrap .flap{transform:rotateX(180deg);z-index:1}
+#open:checked~.envelope-wrap .seal{opacity:0}
+#open:checked~.envelope-wrap .paper-preview{transform:translateY(-125px)}
+.open-label{min-width:210px}
+.letter{display:none;width:min(100%,650px);text-align:left;background:var(--paper);color:var(--ink);border-radius:7px;padding:28px 25px;box-shadow:0 20px 60px #0006;line-height:1.75;margin:4px auto 18px}
+#open:checked~.letter{display:block;animation:letterIn 1s ease}
+.greeting{font-size:23px;color:#a52648;margin:0 0 12px}
+.letter p{margin:0 0 14px}
+.signature{text-align:center;color:#b52d50;font-size:22px;margin-top:22px}
+.back{background:transparent;border:1px solid #ffffff70;box-shadow:none}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.heart{position:absolute;bottom:-30px;color:#ff9db5;opacity:0;animation:float 7s linear infinite}
+@keyframes float{0%{transform:translateY(0);opacity:0}15%{opacity:.55}85%{opacity:.45}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@keyframes letterIn{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:440px){.panel{padding:29px 20px}.row{grid-template-columns:1fr}.letter{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="hearts" aria-hidden="true">
+<span class="heart" style="left:8%;animation-delay:0s;font-size:20px">♥</span><span class="heart" style="left:25%;animation-delay:2s;font-size:14px">♥</span><span class="heart" style="left:49%;animation-delay:4s;font-size:22px">♥</span><span class="heart" style="left:72%;animation-delay:1s;font-size:17px">♥</span><span class="heart" style="left:91%;animation-delay:3s;font-size:24px">♥</span>
+</div>
+
+<input type="radio" name="page" id="page1" checked>
+<input type="radio" name="page" id="page2">
+
+<section class="screen" id="formPage">
+ <div class="panel">
+  <div class="kicker">um cantinho feito com carinho</div>
+  <h1>Antes de abrir… <span style="color:#ff9db5">♥</span></h1>
+  <p class="subtitle">Queremos saber um pouquinho sobre você. Responda com o coração! ✨</p>
+  <label class="field" for="name">Seu nome</label>
+  <input id="name" type="text" placeholder="Digite seu nome">
+  <label class="field" for="status">Qual é o seu estado civil?</label>
+  <select id="status"><option value="" selected>Selecione (opcional)</option><option>Solteira</option><option>Namorando</option><option>Casada</option></select>
+  <label class="field" for="partner">Nome do namorado (opcional)</label>
+  <input id="partner" type="text" placeholder="Se quiser contar…">
+  <div class="row">
+   <div><label class="field" for="age">Quantos anos você tem?</label><input id="age" type="number" placeholder="Sua idade"></div>
+   <div><label class="field" for="dream">Qual é o seu maior sonho?</label><input id="dream" type="text" placeholder="Seu sonho…"></div>
+  </div>
+  <label class="btn primary" for="page2">AVANÇAR　♥</label>
+  <div class="tiny-heart">♡　♡　♡</div>
+ </div>
+</section>
+
+<section class="screen" id="letterPage">
+ <div class="kicker">uma mensagem só sua</div>
+ <h1 class="letter-heading">Tem algo especial aqui…</h1>
+ <p class="letter-sub">Prepare o coração e abra sua cartinha. 💌</p>
+ <input type="checkbox" id="open">
+ <div class="envelope-wrap">
+  <div class="envelope"><div class="paper-preview"></div><div class="flap"></div><div class="seal">♥</div></div>
+ </div>
+ <label class="btn open-label" for="open">ABRIR CARTINHA　💌</label>
+ <article class="letter">
+  <h2 class="greeting">Amor pra minha vida,</h2>
+  <p>antes de tudo amor quero te agradecer por tudo mesmo, desde o primeiro dia em que nossas vidas se cruzaram, nada é por acaso meu amor e se estamos juntos hoje, era pra ser, obrigado por confiar na mim tantas vezes, por se entregar e acreditar no amor mais uma vez por mim.</p>
+  <p>Sei que as vezes eu te magoo, sei q as vezes não sei usar muito bem as palavras, sei q não acerto todas as vezes, e principalmente sei que eu não sou o cara que vc merece, mas apesar disso tudo, todo dia eu acordo escolhendo amar vc, todo dia, eu acordo tentando ser um cara melhor pra vc, cada dia, cada minuto, desde quando vc entrou na minha vida, eu venho tentando errar menos, e ser o melhor possível pra vc, pq se tem uma mulher q merece um cara perfeito, é vc meu amor, desculpa muitas das vezes falhar com vc como namorado, ou como melhor amigo, saiba que eu só estou tentando ser cada vez melhor, cuidar mais de vc, te mimar mais, e principalmente te dar tudo oq vc um dia sonhou e merece, carinho, compaixão, afeto, entre muitos outros…</p>
+  <p>Eu te amo muito meu amor da minha vida, obrigado por cada segundo ao seu lado, não me arrependo de nenhum deles minha princesinha, minha menininha! Eu vivo em vc!</p>
+  <div class="signature">💌💌💌💌💌💌</div>
+ </article>
+ <label class="btn back" for="page1">← Voltar</label>
+</section>
+</body>
+</html>
